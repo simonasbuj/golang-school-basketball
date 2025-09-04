@@ -1,0 +1,5 @@
+app_version: "local-alpha-0.0.1"
+
+http:
+  port: "42069"
+

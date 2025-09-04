@@ -1,0 +1,5 @@
+CREATE TABLE teams (
+    id SERIAL PRIMARY KEY,
+    season_id INTEGER REFERENCES seasons(id) NOT NULL,
+    name VARCHAR(100) NOT NULL UNIQUE
+);

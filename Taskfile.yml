@@ -1,0 +1,14 @@
+version: '3'
+
+tasks:
+  run-api:
+    desc: "Run the Go backend API"
+    cmds:
+      - cd backend && go run cmd/api/main.go
+  
+  run-frontend:
+    desc: "Runs frontend"
+    cmds:
+      - cd frontend && npm run dev
+
+    
