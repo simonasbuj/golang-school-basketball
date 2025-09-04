@@ -65,6 +65,24 @@ func (suite *TeamServiceTestSuite) TestTeamServiceGetTeamsBySeasonID() {
 	})
 }
 
+func (suite *TeamServiceTestSuite) TestTeamServiceUpdateTeam() {
+	inputSeasonID := int32(6)
+	inputTeamID := int32(12)
+	inputTeamName := "updated team name"
+	inputDto := dto.CreateTeamDTO{
+		Name: inputTeamName,
+	}
+
+	updatedTeam, err := suite.service.UpdateTeam(context.Background(), inputSeasonID, inputTeamID, inputDto)
+
+	suite.NoError(err)
+	suite.Equal(updatedTeam, &db.Team{
+		ID: inputTeamID,
+		SeasonID: inputSeasonID,
+		Name: inputTeamName,
+	})
+}
+
 func TestTeamServiceTestSuite(t *testing.T) {
 	suite.Run(t, new(TeamServiceTestSuite))
 }
