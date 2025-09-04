@@ -22,10 +22,10 @@ func NewTeamService(logger *zerolog.Logger, repo repository.TeamRepository) *Tea
 	}
 }
 
-func (s *TeamService) CreateTeam(ctx context.Context, requestDto dto.CreateTeamDTO) (*db.Team, error) {
+func (s *TeamService) CreateTeam(ctx context.Context, seasonID int32, requestDto dto.CreateTeamDTO) (*db.Team, error) {
 	s.logger.Info().Msg("CreateTeam in TeamService triggered...")
 
-	team, err := s.repo.CreateTeam(ctx, requestDto)
+	team, err := s.repo.CreateTeam(ctx, seasonID, requestDto)
 	if err != nil {
 		s.logger.Error().Err(err).Msg("failed to create new team")
 		return &db.Team{}, err
@@ -44,8 +44,8 @@ func (s *TeamService) GetTeamsBySeasonID(ctx context.Context, seasonID int32) (*
 	return teams, nil
 }
 
-func (s *TeamService) UpdateTeam(ctx context.Context, id int32, dto dto.CreateTeamDTO) (*db.Team, error) {
-	updatedTeam, err := s.repo.UpdateTeam(ctx, id, dto)
+func (s *TeamService) UpdateTeam(ctx context.Context, seasonID, teamID int32, dto dto.CreateTeamDTO) (*db.Team, error) {
+	updatedTeam, err := s.repo.UpdateTeam(ctx, seasonID, teamID, dto)
 	if err != nil {
 		return updatedTeam, err
 	}

@@ -13,10 +13,10 @@ func NewMockTeamRepository() *MockTeamRepository {
 	return &MockTeamRepository{}
 }
 
-func (s *MockTeamRepository) CreateTeam(ctx context.Context, dto dto.CreateTeamDTO) (*db.Team, error) {
+func (s *MockTeamRepository) CreateTeam(ctx context.Context, seasonID int32, dto dto.CreateTeamDTO) (*db.Team, error) {
 	return &db.Team{
 		ID: 1,
-		SeasonID: dto.SeasonID,
+		SeasonID: seasonID,
 		Name: dto.Name,
 	}, nil
 }
@@ -36,10 +36,10 @@ func (s *MockTeamRepository) GetTeamsBySeasonID(ctx context.Context, seasonID in
 	}, nil
 }
 
-func (r *MockTeamRepository) UpdateTeam(ctx context.Context, id int32, dto dto.CreateTeamDTO) (*db.Team, error) {
+func (r *MockTeamRepository) UpdateTeam(ctx context.Context, seasonID, teamID int32, dto dto.CreateTeamDTO) (*db.Team, error) {
 	updatedTeam := &db.Team{
-		ID: id,
-		SeasonID: dto.SeasonID,
+		ID: teamID,
+		SeasonID: seasonID,
 		Name: dto.Name,
 	}
 

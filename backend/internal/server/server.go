@@ -30,7 +30,7 @@ func (s *Server) RegisterRoutes() {
 		seasonsAPI.GET("/:seasonID/teams", s.teamsHandler.HandleGetTeams)
 	}
 
-	teamsAPI := s.echo.Group("api/teams")
+	teamsAPI := seasonsAPI.Group("/:seasonID/teams")
 	{
 		teamsAPI.POST("", s.teamsHandler.HandleCreateTeam)
 		teamsAPI.PUT("/:teamID", s.teamsHandler.HandleUpdateTeam)

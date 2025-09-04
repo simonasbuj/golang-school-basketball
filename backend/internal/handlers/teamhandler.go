@@ -27,13 +27,18 @@ func NewTeamHandler(logger *zerolog.Logger, teamsService *services.TeamService) 
 func (h *TeamHandler) HandleCreateTeam(ctx echo.Context) error {
 	h.logger.Info().Msg("create new team triggered")
 
+	seasonID, err := getIntParam(ctx, "seasonID")
+	if err != nil {
+		return ctx.JSON(http.StatusBadRequest, map[string]string{"error": "invalid season ID, it should be an integer"})
+	}
+
 	var requestDto dto.CreateTeamDTO
 	if err := dto.ValidateDTO(ctx, &requestDto); err != nil {
 		h.logger.Error().Err(err).Msg("payload error")
 		return err
 	}
 
-	team, err := h.s.CreateTeam(ctx.Request().Context(), requestDto)
+	team, err := h.s.CreateTeam(ctx.Request().Context(), int32(seasonID), requestDto)
 	if err != nil {
 		return ctx.JSON(http.StatusInternalServerError, map[string]interface{}{
 			"error": "error while creating new team",
@@ -76,8 +81,13 @@ func (h *TeamHandler) HandleGetTeams(ctx echo.Context) error {
 
 func (h *TeamHandler) HandleUpdateTeam(ctx echo.Context) error {
 	h.logger.Info().Msg("updating team")
-	teamIDstr := ctx.Param("teamID")
-	teamID, err := strconv.Atoi(teamIDstr)
+
+	seasonID, err := getIntParam(ctx, "seasonID")
+	if err != nil {
+		return ctx.JSON(http.StatusBadRequest, map[string]string{"error": "invalid season ID, it should be an integer"})
+	}
+
+	teamID, err := getIntParam(ctx, "teamID")
 	if err != nil {
 		return ctx.JSON(http.StatusBadRequest, map[string]string{"error": "invalid team ID, it should be an integer"})
 	}
@@ -88,7 +98,7 @@ func (h *TeamHandler) HandleUpdateTeam(ctx echo.Context) error {
 		return err
 	}
 
-	updatedTeam, err := h.s.UpdateTeam(ctx.Request().Context(), int32(teamID), requestDto)
+	updatedTeam, err := h.s.UpdateTeam(ctx.Request().Context(), int32(seasonID), int32(teamID), requestDto)
 	if err != nil {
 		h.logger.Error().Err(err).Msg("failed to update team")
 		return ctx.JSON(http.StatusInternalServerError, map[string]interface{}{

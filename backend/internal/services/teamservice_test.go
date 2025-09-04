@@ -32,11 +32,10 @@ func (suite *TeamServiceTestSuite) TestTeamServiceCreateTeam() {
 	inputSeasonID := int32(1)
 	inputTeamName := "my team"
 	inputDto := dto.CreateTeamDTO{
-		SeasonID: inputSeasonID,
 		Name: inputTeamName,
 	}
 
-	season, err := suite.service.CreateTeam(context.Background(), inputDto)
+	season, err := suite.service.CreateTeam(context.Background(), inputSeasonID, inputDto)
 
 	suite.NoError(err)
 	suite.Equal(season, &db.Team{
